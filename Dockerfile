@@ -19,4 +19,20 @@ RUN uv sync --no-dev
 # Place executables in the environment at the front of the path
 ENV PATH="/main/.venv/bin:$PATH"
 
-ENTRYPOINT ["granian", "--interface", "wsgi", "--factory", "app:create_app", "--host", "0.0.0.0"]
+ENTRYPOINT [
+    "granian", \
+    "--interface", "wsgi", \
+    "--factory", "app:create_app", \
+    "--host", "0.0.0.0", \
+    "--port", "8000", \
+    "--workers", "1", \
+    "--backpressure", "2", \
+    "--no-ws", \
+    "--respawn-failed-workers", \
+    "--workers-kill-timeout", "30s", \
+    "--static-path-route", "/css", "--static-path-mount", "/main/app/static/css", \
+    "--static-path-route", "/img", "--static-path-mount", "/main/app/static/img", \
+    "--static-path-route", "/favicons", "--static-path-mount", "/main/app/static/favicons", \
+    "--static-path-route", "/emoji_icons", "--static-path-mount", "/main/app/static/emoji_icons", \
+    "--static-path-expires", "7d"
+    ]
