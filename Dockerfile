@@ -19,7 +19,7 @@ RUN uv sync --no-dev
 # Place executables in the environment at the front of the path
 ENV PATH="/main/.venv/bin:$PATH"
 
-ENTRYPOINT [
+ENTRYPOINT [ \
     "granian", \
     "--interface", "wsgi", \
     "--factory", "app:create_app", \
@@ -34,5 +34,5 @@ ENTRYPOINT [
     "--static-path-route", "/img", "--static-path-mount", "/main/app/static/img", \
     "--static-path-route", "/favicons", "--static-path-mount", "/main/app/static/favicons", \
     "--static-path-route", "/emoji_icons", "--static-path-mount", "/main/app/static/emoji_icons", \
-    "--static-path-expires", "7d"
+    "--static-path-expires", "7d" \
     ]
